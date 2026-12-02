@@ -3,10 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block titre %}HopHop{% endblock %}</title>
+  <title>{% block titre %}HopHop{% endblock %} · HopHop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  <header class="entete">
+    <span class="logo">HopHop</span>
+    {% if current_user.is_authenticated %}
+      <span class="qui">{{ current_user.nom }}</span>
+      <form method="post" action="{{ url_for('auth.deconnexion') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="lien">Se déconnecter</button>
+      </form>
+    {% endif %}
+  </header>
+
   <main>
+    {% for categorie, message in get_flashed_messages(with_categories=true) %}
+      <p class="message {{ categorie }}">{{ message }}</p>
+    {% endfor %}
     {% block contenu %}{% endblock %}
   </main>
 </body>

@@ -18,6 +18,7 @@ sauvegardes/
 *.sql.gz
 *.tar
 
-# Réglages d'éditeur
+# Réglages d'éditeur et d'outils locaux
 .vscode/
 .idea/
+.claude/

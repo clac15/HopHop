@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titre %}Connexion{% endblock %}
+{% block contenu %}
+  <h1>Connexion</h1>
+  <form method="post" class="formulaire" novalidate>
+    {{ formulaire.hidden_tag() }}
+    <label for="email">Email</label>
+    {{ formulaire.email(id="email", autocomplete="username", required=true) }}
+    <label for="mot_de_passe">Mot de passe</label>
+    {{ formulaire.mot_de_passe(id="mot_de_passe", autocomplete="current-password", required=true) }}
+    <button class="bouton">Se connecter</button>
+  </form>
+{% endblock %}
