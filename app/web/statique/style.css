@@ -57,6 +57,31 @@ h1 { font-size: 1.5rem; margin: 8px 0 16px; }
 
 .lien { border: 0; background: none; color: var(--principal); cursor: pointer; font-size: 0.95rem; }
 
+h2 { font-size: 1.15rem; margin: 24px 0 8px; }
+
+.carte {
+  background: #fff;
+  border: 1px solid var(--bord);
+  border-left: 6px solid var(--succes);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.carte p { margin: 4px 0; }
+.carte.statut-orange { border-left-color: #c77700; }
+.carte.statut-rouge { border-left-color: var(--erreur); }
+.activite { color: var(--discret); }
+.chiffre { font-size: 1.6rem; font-weight: 700; }
+.chiffre.alerte { color: var(--erreur); }
+.detail { color: var(--discret); }
+
+.actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.actions form { margin: 0; }
+.actions .bouton { width: 100%; }
+.bouton.secondaire { background: #fff; color: var(--principal); border: 1px solid var(--principal); }
+.bouton.fin { background: var(--texte); }
+
+.infraction { background: #fff; border-left: 4px solid var(--erreur); padding: 8px 12px; border-radius: 6px; }
+
 .message { padding: 10px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--bord); }
 .message.erreur { color: var(--erreur); border-color: var(--erreur); }
 .message.succes { color: var(--succes); border-color: var(--succes); }

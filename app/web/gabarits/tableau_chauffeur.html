@@ -1,6 +1,70 @@
 {% extends "base.html" %}
 {% block titre %}Ma journée{% endblock %}
+
+{% macro bouton(type, texte, principal=false) %}
+  <form method="post" action="{{ url_for('pages.demarrer_activite') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="type" value="{{ type }}">
+    <button class="bouton {{ 'secondaire' if not principal }}">{{ texte }}</button>
+  </form>
+{% endmacro %}
+
 {% block contenu %}
+  {% set en_cours = b.activite_en_cours %}
+  {% set roule = en_cours and en_cours.type == 'conduite' %}
+
   <h1>Ma journée</h1>
-  <p>Bonjour {{ current_user.nom }}. Les boutons d'activité et le temps restant arrivent à l'étape suivante.</p>
+
+  <section class="carte statut-{{ b.statut }}">
+    {% if en_cours %}
+      <p class="activite">{{ libelles[en_cours.type] }} depuis {{ en_cours.debut | heure }}</p>
+    {% else %}
+      <p class="activite">Aucune activité en cours</p>
+    {% endif %}
+
+    {% if roule and b.avant_pause <= 0 %}
+      <p class="chiffre alerte">Pause obligatoire maintenant</p>
+    {% elif roule %}
+      <p class="chiffre">Pause dans {{ b.avant_pause | duree }}</p>
+      <p class="detail">à {{ b.prochaine_pause | heure }}</p>
+    {% elif b.conduite_continue > 0 %}
+      <p class="chiffre">Pause obligatoire après {{ b.avant_pause | duree }} de conduite</p>
+    {% endif %}
+
+    <p class="detail">
+      Conduite restante aujourd'hui : <strong>{{ [b.conduite_restante, 0] | max | duree }}</strong>
+      ({{ b.conduite_jour | duree }} sur {{ b.limite_jour | duree }})
+    </p>
+    <p class="detail">Journées à 10h encore possibles cette semaine : {{ b.prolongations_restantes }}</p>
+  </section>
+
+  <section class="actions">
+    {% if roule %}
+      {{ bouton('pause', 'Pause', principal=true) }}
+    {% elif en_cours or b.conduite_jour > 0 %}
+      {{ bouton('conduite', 'Reprendre la conduite', principal=true) }}
+    {% else %}
+      {{ bouton('conduite', 'Commencer à conduire', principal=true) }}
+    {% endif %}
+
+    {% if en_cours and en_cours.type == 'pause' %}{% elif not roule %}{{ bouton('pause', 'Pause') }}{% endif %}
+    {% if not en_cours or en_cours.type != 'travail' %}{{ bouton('travail', 'Autre travail') }}{% endif %}
+    {% if not en_cours or en_cours.type != 'dispo' %}{{ bouton('dispo', 'Disponibilité') }}{% endif %}
+
+    {% if en_cours %}
+      <form method="post" action="{{ url_for('pages.terminer_journee') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="bouton fin">Fin de journée</button>
+      </form>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Mes infractions</h2>
+    {% for i in b.infractions %}
+      <p class="infraction"><strong>{{ i.regle }}</strong> · {{ i.quand.strftime('%d/%m à %H:%M') }} — {{ i.message }}</p>
+    {% else %}
+      <p class="detail">Aucune infraction sur les 15 derniers jours.</p>
+    {% endfor %}
+  </section>
 {% endblock %}
