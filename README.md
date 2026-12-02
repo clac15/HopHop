@@ -28,7 +28,4 @@ cp .env.example .env          # puis remplir les valeurs
 .venv/bin/flask --app app/wsgi.py run --debug
 ```
 
-## Usage de l'IA
 
-Un assistant IA (Claude, d'Anthropic) a aidé à rédiger le cahier des charges et aide à écrire le code et les fichiers de configuration.
-Tout ce qu'il propose est relu, testé et expliqué par moi avant d'être enregistré dans le dépôt.

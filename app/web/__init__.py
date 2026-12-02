@@ -35,6 +35,13 @@ def create_app(config: dict | None = None) -> Flask:
     from web.sante import bp as sante
     app.register_blueprint(sante)
 
+    @app.cli.command("init-db")
+    def init_db():
+        """Crée les tables manquantes : flask --app app/wsgi.py init-db"""
+        import donnees.modeles  # noqa: F401  (déclare les tables auprès de SQLAlchemy)
+        db.create_all()
+        print("Tables créées.")
+
     @app.get("/")
     def accueil():
         return render_template("accueil.html")
