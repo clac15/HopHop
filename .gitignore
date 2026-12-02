@@ -1,0 +1,23 @@
+# Secrets : jamais sur GitHub (le dépôt contient seulement .env.example)
+.env
+certs/
+*.key
+*.pem
+*.crt
+
+# Environnement Python et fichiers générés
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+instance/
+
+# Sauvegardes et images exportées (lourdes, et contiennent des données)
+sauvegardes/
+*.sql
+*.sql.gz
+*.tar
+
+# Réglages d'éditeur
+.vscode/
+.idea/
